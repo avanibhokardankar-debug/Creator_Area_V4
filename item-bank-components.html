@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Bank v2 — Interactive Bootstrap 5.3 UI Kit</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="item-bank-components.css" rel="stylesheet">
+</head>
+<body class="p-4">
+
+  <div class="container-xl">
+    <header class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+      <div>
+        <h1 class="h4 mb-1 fw-bold">Item Bank v2 — Interactive UI Kit</h1>
+        <p class="text-secondary mb-0">Isolated Bootstrap 5.3 components with live click states and zero inline <code>style=""</code>.</p>
+      </div>
+      <span class="badge text-bg-primary">UI Kit</span>
+    </header>
+
+    <!-- Top-Level UI Kit Tabs -->
+    <ul class="nav nav-tabs mb-4" id="uiKitTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="components-tab" data-bs-toggle="tab" data-bs-target="#componentsTabPane" type="button" role="tab" aria-controls="componentsTabPane" aria-selected="true">
+          <i class="bi bi-grid-1x2 me-1"></i>Components
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="typography-tab" data-bs-toggle="tab" data-bs-target="#typographyTabPane" type="button" role="tab" aria-controls="typographyTabPane" aria-selected="false">
+          <i class="bi bi-type me-1"></i>Typography &amp; Scale
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content" id="uiKitTabContent">
+      <div class="tab-pane fade show active" id="componentsTabPane" role="tabpanel" aria-labelledby="components-tab">
+
+    <!-- 1. Mode Switcher & Task Actions -->
+    <section class="showcase-section">
+      <h2 class="showcase-title">1. Mode Switcher &amp; Task Actions (Click to Switch Mode or Open Menus)</h2>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-baseline gap-2 flex-wrap">
+          <div class="ib-page-title mb-0">Item bank</div>
+          <div class="ib-eyebrow">Course Workspace</div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="btn btn-sm text-secondary js-toast-action" data-msg="Opened Assessment">
+            <i class="bi bi-clipboard-check me-1"></i>Assessment
+          </button>
+
+          <div class="ib-mode-switcher" role="group" aria-label="Workspace mode">
+            <button type="button" class="btn active js-mode-btn"><i class="bi bi-grid-3x3-gap me-1"></i>Items</button>
+            <div class="dropdown">
+              <button id="bookModeBtn" type="button" class="btn dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-book me-1"></i>Book</button>
+              <ul class="dropdown-menu dropdown-menu-end ib-context-menu">
+                <li><a class="dropdown-item active js-book-opt" data-label="Book" href="#">Book</a></li>
+                <li><a class="dropdown-item js-book-opt" data-label="Interactive Lessons" href="#">Interactive Lessons</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Scope Pills, Type Links, Unified Search & Advanced Filters -->
+    <section class="showcase-section">
+      <h2 class="showcase-title">2. Filters &amp; Unified Search (Click Pills, Type Links, or Advanced Filters)</h2>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <ul class="nav nav-pills ib-scope-nav gap-2" role="tablist">
+          <li class="nav-item">
+            <button type="button" class="nav-link active js-scope-pill"><i class="bi bi-collection text-secondary"></i>All items <span class="badge rounded-pill text-bg-secondary bg-opacity-25 text-dark">683</span></button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link js-scope-pill"><i class="bi bi-dash-circle text-secondary"></i>Unassigned <span class="badge rounded-pill text-bg-secondary bg-opacity-25 text-dark">75</span></button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link js-scope-pill" data-bs-toggle="tooltip" title="Items that need to be tagged">
+              <i class="bi bi-tags text-secondary"></i>Todo <span class="badge rounded-pill text-bg-secondary bg-opacity-25 text-dark">12</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link js-scope-pill" data-bs-toggle="tooltip" title="Items with comments to review">
+              <i class="bi bi-chat-left-text text-secondary"></i>Commented <span class="badge rounded-pill text-bg-secondary bg-opacity-25 text-dark">4</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="input-group input-group-sm ib-search-group ib-search-group-items w-auto">
+          <span class="input-group-text bg-white text-secondary"><i class="bi bi-search"></i></span>
+          <input id="kitItemSearchInput" type="search" class="form-control ib-search-items-input" placeholder="Search items... (Press /)">
+          <button id="kitClearSearchBtn" type="button" class="btn bg-white text-secondary d-none" aria-label="Clear search"><i class="bi bi-x-lg"></i></button>
+          <button id="toggleAdvancedBtn" type="button" class="btn btn-white text-dark ib-search-divider">
+            <i class="bi bi-sliders me-1"></i>Advanced filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible 4-Column Advanced Filters Drawer -->
+      <div id="advancedFiltersPanel" class="ib-advanced-panel mb-3 d-none">
+        <div class="row g-2 align-items-end">
+          <div class="col-md-3">
+            <label for="kitObjSelect" class="form-label small fw-semibold mb-1">Exam Objective</label>
+            <select id="kitObjSelect" class="form-select form-select-sm">
+              <option>All Objectives</option>
+              <option>1. Perform Operations</option>
+              <option>2. Control Flow</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label for="kitModalitySelect" class="form-label small fw-semibold mb-1">Question Type</label>
+            <select id="kitModalitySelect" class="form-select form-select-sm">
+              <option>All Modalities</option>
+              <option>Multiple Choice</option>
+              <option>Reading Card</option>
+              <option>Interactive Lab</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label for="kitStatusSelect" class="form-label small fw-semibold mb-1">Quality / Status</label>
+            <select id="kitStatusSelect" class="form-select form-select-sm">
+              <option>All Statuses</option>
+              <option>Published</option>
+              <option>Ready to Publish</option>
+              <option>Draft</option>
+              <option>SME</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label for="kitAuthorSelect" class="form-label small fw-semibold mb-1">Contributor</label>
+            <div class="d-flex gap-2">
+              <select id="kitAuthorSelect" class="form-select form-select-sm">
+                <option>All Contributors</option>
+                <option>Designer</option>
+                <option>SME</option>
+              </select>
+              <button id="closeAdvancedBtn" type="button" class="btn btn-outline-secondary btn-sm">Apply</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top">
+        <ul class="nav ib-type-nav align-items-center gap-1">
+          <li class="nav-item"><span class="ib-type-label me-2">Type</span></li>
+          <li class="nav-item"><button type="button" class="nav-link active js-type-link">Cards <span class="text-body-secondary small">70</span></button></li>
+          <li class="nav-item"><button type="button" class="nav-link js-type-link">Quiz <span class="text-body-secondary small">98</span></button></li>
+          <li class="nav-item"><button type="button" class="nav-link js-type-link">Glossary <span class="text-body-secondary small">70</span></button></li>
+          <li class="nav-item"><button type="button" class="nav-link js-type-link">Knowledge checks <span class="text-body-secondary small">0</span></button></li>
+          <li class="nav-item"><button type="button" class="nav-link js-type-link">Labs <span class="text-body-secondary small">40</span></button></li>
+          <li class="nav-item dropdown">
+            <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Test Prep <span class="text-body-secondary small">190</span></button>
+            <ul class="dropdown-menu ib-context-menu">
+              <li><a class="dropdown-item justify-content-between js-type-dropdown-opt js-toast-action" data-msg="Selected Practice test" href="#"><span>Practice test</span><span class="text-body-secondary small">85</span></a></li>
+              <li><a class="dropdown-item justify-content-between js-type-dropdown-opt js-toast-action" data-msg="Selected Pre-assessment" href="#"><span>Pre-assessment</span><span class="text-body-secondary small">50</span></a></li>
+              <li><a class="dropdown-item justify-content-between js-type-dropdown-opt js-toast-action" data-msg="Selected Post-assessment" href="#"><span>Post-assessment</span><span class="text-body-secondary small">55</span></a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item js-type-dropdown-opt js-toast-action" data-msg="Open Create assessment" href="#">Create assessment</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Resources</button>
+            <ul class="dropdown-menu ib-context-menu" aria-label="Resource audiences">
+              <li><a class="dropdown-item js-type-dropdown-opt js-toast-action" data-msg="Selected Instructor Resources" href="#">Instructor</a></li>
+              <li><a class="dropdown-item js-type-dropdown-opt js-toast-action" data-msg="Selected Student Resources" href="#">Student</a></li>
+              <li><a class="dropdown-item js-type-dropdown-opt js-toast-action" data-msg="Selected SM Resources" href="#">SM</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="dropdown">
+          <button type="button" class="btn btn-primary btn-sm px-3 dropdown-toggle" data-bs-toggle="dropdown">
+            <i class="bi bi-plus-lg me-1"></i>Add Item
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end ib-context-menu">
+            <li><a class="dropdown-item js-toast-action" data-msg="New Item Modal" href="#"><i class="bi bi-file-earmark-plus"></i>New Item</a></li>
+            <li><a class="dropdown-item js-toast-action" data-msg="Import Item Dialog" href="#"><i class="bi bi-upload"></i>Import Item</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Outline Components (Tabs, Search, Accordion, Add Lesson, Context Menus) -->
+    <section class="showcase-section">
+      <h2 class="showcase-title">3. Outline Components (Switch Tabs, Expand/Collapse, Filter, Click + or ⋮)</h2>
+      <div class="row g-4 align-items-start">
+        <div class="col-md-5">
+          <div id="kitOutlinePanel" class="ib-outline-panel">
+            <div class="ib-sidebar-header border-bottom">
+              <div class="d-flex align-items-center justify-content-between gap-1 mb-2">
+                <div class="ib-sidebar-segmented">
+                  <button id="kitTabLessons" type="button" class="btn active"><i class="bi bi-list-ul me-1"></i>Lessons</button>
+                  <button id="kitTabSkill" type="button" class="btn"><i class="bi bi-diagram-3 me-1"></i>Skill Profile</button>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                  <button id="kitTopAddBtn" type="button" class="btn btn-sm ib-icon-btn text-primary" data-bs-toggle="modal" data-bs-target="#addLessonModal" data-add-mode="top" title="Add Lesson or Part" aria-label="Add Lesson or Part">
+                    <i class="bi bi-plus-lg"></i>
+                  </button>
+                  <button id="kitCollapseSidebarBtn" type="button" class="btn btn-sm ib-icon-btn text-secondary" title="Collapse Outline" aria-label="Collapse Outline">
+                    <i class="bi bi-layout-sidebar-inset"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="input-group input-group-sm ib-search-group">
+                <span class="input-group-text bg-white text-secondary"><i class="bi bi-search"></i></span>
+                <input id="kitLessonFilter" type="search" class="form-control" placeholder="Filter lessons...">
+              </div>
+            </div>
+
+            <div id="kitLessonsView">
+              <div class="ib-lesson-header is-expanded" data-bs-toggle="collapse" data-bs-target="#kitLessonOne">
+                <div class="d-flex align-items-center gap-2">
+                  <span>1. Introduction</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="dropdown js-stop-collapse">
+                    <button type="button" class="btn btn-sm ib-count-action-trigger" data-bs-toggle="dropdown" aria-label="Lesson options">
+                      <span class="ib-count-badge">48</span>
+                      <span class="ib-count-dots"><i class="bi bi-three-dots-vertical"></i></span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end ib-context-menu">
+                      <li><a class="dropdown-item js-kit-edit-item" data-bs-toggle="modal" data-bs-target="#kitEditModal" data-edit-kind="Lesson" href="#"><i class="bi bi-pencil"></i>Edit</a></li>
+                      <li><a class="dropdown-item js-kit-add-below" data-bs-toggle="modal" data-bs-target="#addLessonModal" data-add-mode="below" data-default-type="lesson" href="#"><i class="bi bi-plus-lg"></i>Add Below</a></li>
+                      <li><a class="dropdown-item js-kit-numbering-item" data-bs-toggle="modal" data-bs-target="#kitNumberingModal" href="#"><i class="bi bi-hash"></i>Mark as Unnumbered</a></li>
+                      <li><a class="dropdown-item js-kit-source-item" data-bs-toggle="modal" data-bs-target="#kitSourceModal" href="#"><i class="bi bi-file-earmark-arrow-up"></i>Export / Import Source</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item text-danger js-kit-remove-item" data-bs-toggle="modal" data-bs-target="#kitConfirmModal" data-remove-kind="lesson" href="#"><i class="bi bi-trash"></i>Remove</a></li>
+                    </ul>
+                  </div>
+                  <span class="ib-icon-btn text-secondary"><i class="bi bi-chevron-up"></i></span>
+                </div>
+              </div>
+              <div id="kitLessonOne" class="collapse show">
+                <div class="ib-section-row is-active js-kit-section">
+                  <span>1.1 About Python</span>
+                  <div class="dropdown">
+                    <button type="button" class="btn btn-sm ib-section-action" data-bs-toggle="dropdown" aria-label="Section options"><i class="bi bi-three-dots-vertical"></i></button>
+                    <ul class="dropdown-menu dropdown-menu-end ib-context-menu">
+                      <li><a class="dropdown-item js-kit-add-below" data-bs-toggle="modal" data-bs-target="#addLessonModal" data-add-mode="below" data-default-type="section" href="#"><i class="bi bi-plus-circle"></i>Add Below</a></li>
+                      <li><a class="dropdown-item js-kit-edit-item" data-bs-toggle="modal" data-bs-target="#kitEditModal" data-edit-kind="Section" href="#"><i class="bi bi-pencil"></i>Edit</a></li>
+                      <li><a class="dropdown-item js-toast-action" data-msg="Cut Section" href="#"><i class="bi bi-scissors"></i>Cut</a></li>
+                      <li><a class="dropdown-item js-kit-numbering-item" data-bs-toggle="modal" data-bs-target="#kitNumberingModal" href="#"><i class="bi bi-hash"></i>Mark as Unnumbered</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item text-danger js-kit-remove-item" data-bs-toggle="modal" data-bs-target="#kitConfirmModal" data-remove-kind="section" href="#"><i class="bi bi-trash"></i>Remove</a></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="ib-section-row js-kit-section">
+                  <span>1.2 Getting Started with Python</span>
+                  <div class="dropdown">
+                    <button type="button" class="btn btn-sm ib-section-action" data-bs-toggle="dropdown" aria-label="Section options"><i class="bi bi-three-dots-vertical"></i></button>
+                    <ul class="dropdown-menu dropdown-menu-end ib-context-menu">
+                      <li><a class="dropdown-item js-kit-add-below" data-bs-toggle="modal" data-bs-target="#addLessonModal" data-add-mode="below" data-default-type="section" href="#"><i class="bi bi-plus-circle"></i>Add Below</a></li>
+                      <li><a class="dropdown-item js-kit-edit-item" data-bs-toggle="modal" data-bs-target="#kitEditModal" data-edit-kind="Section" href="#"><i class="bi bi-pencil"></i>Edit</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item text-danger js-kit-remove-item" data-bs-toggle="modal" data-bs-target="#kitConfirmModal" data-remove-kind="section" href="#"><i class="bi bi-trash"></i>Remove</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="ib-lesson-header">
+                <span>2. Python Basics</span>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="dropdown js-stop-collapse">
+                    <button type="button" class="btn btn-sm ib-count-action-trigger" data-bs-toggle="dropdown" aria-label="Lesson options">
+                      <span class="ib-count-badge">79</span>
+                      <span class="ib-count-dots"><i class="bi bi-three-dots-vertical"></i></span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end ib-context-menu">
+                      <li><a class="dropdown-item js-kit-edit-item" data-bs-toggle="modal" data-bs-target="#kitEditModal" data-edit-kind="Lesson" href="#"><i class="bi bi-pencil"></i>Edit</a></li>
+                      <li><a class="dropdown-item js-kit-add-below" data-bs-toggle="modal" data-bs-target="#addLessonModal" data-add-mode="below" data-default-type="lesson" href="#"><i class="bi bi-plus-lg"></i>Add Below</a></li>
+                      <li><a class="dropdown-item js-kit-numbering-item" data-bs-toggle="modal" data-bs-target="#kitNumberingModal" href="#"><i class="bi bi-hash"></i>Mark as Unnumbered</a></li>
+                      <li><a class="dropdown-item js-kit-source-item" data-bs-toggle="modal" data-bs-target="#kitSourceModal" href="#"><i class="bi bi-file-earmark-arrow-up"></i>Export / Import Source</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item text-danger js-kit-remove-item" data-bs-toggle="modal" data-bs-target="#kitConfirmModal" data-remove-kind="lesson" href="#"><i class="bi bi-trash"></i>Remove</a></li>
+                    </ul>
+                  </div>
+                  <span class="ib-icon-btn text-secondary"><i class="bi bi-chevron-down"></i></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="kitSkillView" class="p-3 d-none">
+              <div class="ib-skill-subnav" role="tablist" aria-label="Skill Profile sub-tabs">
+                <button type="button" class="btn active js-skill-subtab" role="tab">Exam Objectives</button>
+                <button type="button" class="btn js-skill-subtab" role="tab">Learning Objectives</button>
+              </div>
+              <div class="list-group list-group-flush small">
+                <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center js-toast-action" data-msg="Filtered by EO 1.6">
+                  <span>EO 1.6 — Python Intro</span><span class="badge rounded-pill text-bg-light border">12</span>
+                </button>
+                <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center js-toast-action" data-msg="Filtered by LO 1.1">
+                  <span>LO 1.1 — Core Concepts</span><span class="badge rounded-pill text-bg-light border">24</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini-Rail State (Expand & Add stay in same top position) -->
+          <div id="kitSidebarMini" class="ib-sidebar-mini d-none">
+            <div class="ib-mini-top-bar">
+              <button id="kitExpandSidebarBtn" type="button" class="btn btn-sm ib-mini-btn" title="Expand Outline" aria-label="Expand Outline">
+                <i class="bi bi-layout-sidebar-inset"></i>
+              </button>
+              <button type="button" class="btn btn-sm ib-mini-btn text-primary" data-bs-toggle="modal" data-bs-target="#addLessonModal" title="Add Lesson or Part" aria-label="Add Lesson">
+                <i class="bi bi-plus-lg"></i>
+              </button>
+              <div class="w-75 border-top my-1"></div>
+              <button id="kitMiniTabLessons" type="button" class="btn btn-sm ib-mini-btn active" title="Lessons"><i class="bi bi-list-ul"></i></button>
+              <button id="kitMiniTabSkill" type="button" class="btn btn-sm ib-mini-btn" title="Skill Profile"><i class="bi bi-diagram-3"></i></button>
+            </div>
+            <div class="ib-mini-rail-list">
+              <button type="button" class="btn ib-mini-num-btn active js-kit-mini-num" title="1. Introduction">1</button>
+              <button type="button" class="btn ib-mini-num-btn js-kit-mini-num" title="2. Python Basics">2</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-7">
+          <div class="p-3 border rounded bg-light small text-secondary">
+            <div class="fw-semibold text-dark mb-1">Interactive States in Section 3:</div>
+            <ul class="mb-0 ps-3">
+              <li>Click <strong>Lessons / Skill Profile</strong> to switch sidebar views.</li>
+              <li>Click <strong>Collapse</strong> or the mini-rail expand icon at the top-left to toggle the <code>56px</code> rail.</li>
+              <li>Click <strong>+</strong> to add a new <strong>Lesson / Part</strong>, or use <strong>⋮ → Add Below</strong> for <strong>Lesson / Section / Part</strong> (newly created items show the <i class="bi bi-star-fill text-warning"></i> custom indicator).</li>
+              <li>Use <strong>⋮ → Edit</strong> on any lesson or section to open the <strong>Edit Modal</strong> (Lesson Name input + <strong>Cancel</strong>, <strong>Save</strong>, <strong>Open in Editor</strong>), <strong>⋮ → Mark as Unnumbered</strong> for numbering confirmation (<em>"Are you sure you want to change the numbering?"</em>), or <strong>⋮ → Export / Import Source</strong> to edit multi-GUIDs, import <code>.doc</code>, or download <code>.doc</code> / <code>.pdf</code>.</li>
+              <li>Use <strong>⋮ → Remove</strong> on any lesson or section for the <strong>Remove Confirmation</strong> modal (<em>"Introduction and all items added to this lesson will be removed. Do you want to continue?"</em>).</li>
+              <li>Hover over section count pills (e.g. <strong>81</strong>) to swap cleanly to the <strong>⋮</strong> action menu; outline scrollbars stay invisible while scrollable.</li>
+              <li>Type in <strong>Filter lessons...</strong> to filter the section rows live.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Contextual Selection Bar, Editable Tags & Item Row Components -->
+    <section class="showcase-section">
+      <h2 class="showcase-title">4. Selection Header, Editable Tags, Dot Statuses &amp; Row ⋮ Menus</h2>
+      <div class="ib-item-card">
+        <div class="ib-list-header">
+          <div class="d-flex align-items-center gap-2">
+            <input id="selectAllRows" class="form-check-input m-0" type="checkbox" aria-label="Select all items">
+            <span class="ib-list-heading">1. Introduction &bull; Lesson 1.1: About Python</span>
+          </div>
+
+          <div id="bulkActionBar" class="d-flex flex-wrap align-items-center gap-2">
+            <span id="selectedCountLabel" class="ib-selection-count">2 Selected</span>
+            <button id="clearSelectionBtn" type="button" class="btn btn-sm text-secondary ib-clear-btn px-2">Clear</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm ib-bulk-btn js-toast-action" data-msg="Assign selected items"><i class="bi bi-person-plus text-primary me-1"></i>Assign</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm ib-bulk-btn js-toast-action" data-msg="Previewing selected items"><i class="bi bi-eye me-1"></i>View</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm ib-bulk-btn js-toast-action" data-msg="Running Audit"><i class="bi bi-shield-check text-success me-1"></i>Audit</button>
+            <div class="dropdown">
+              <button type="button" class="btn btn-outline-secondary btn-sm ib-bulk-btn dropdown-toggle" data-bs-toggle="dropdown">More</button>
+              <ul class="dropdown-menu dropdown-menu-end ib-context-menu">
+                <li><a class="dropdown-item js-toast-action" data-msg="Tag / Bulk Edit selected items" href="#"><i class="bi bi-tags text-primary"></i>Tag / Bulk Edit</a></li>
+                <li><a class="dropdown-item js-toast-action" data-msg="Running Tech Check" href="#"><i class="bi bi-code-slash text-info"></i>Tech Check</a></li>
+                <li><a class="dropdown-item js-toast-action" data-msg="Exported selected items" href="#"><i class="bi bi-download"></i>Export</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger js-toast-action" data-msg="Deleted selected items" href="#"><i class="bi bi-trash"></i>Delete</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 1 -->
+        <div class="ib-item-row">
+          <div class="ib-row-index-col">
+            <div class="d-flex align-items-center gap-2">
+              <input class="form-check-input m-0 js-row-check" type="checkbox" checked aria-label="Select item 1">
+              <span class="ib-row-num">1.</span>
+            </div>
+            <button type="button" class="btn btn-link p-0 text-decoration-none ib-row-id mt-1 js-copy-guid" data-guid="04Eca" data-bs-toggle="tooltip" title="Click to copy GUID">ID: 04Eca</button>
+          </div>
+          <div class="flex-grow-1">
+            <div class="ib-item-title mb-1"><i class="bi bi-file-earmark-text text-secondary me-1"></i>Introduction to Python</div>
+            <div class="d-flex flex-wrap align-items-center gap-1 js-tag-list">
+              <span class="ib-row-num me-1">1.1</span>
+              <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-book"></i>Book</span>
+              <span class="ib-tag-chip"><span class="fw-semibold">EO 1.6</span> <span class="ib-tag-desc">Compare &amp; contrast…</span><button type="button" class="ib-tag-remove js-remove-tag" aria-label="Remove EO 1.6">&times;</button></span>
+              <span class="ib-tag-chip ib-tag-lo"><span class="fw-semibold">LO 1.1</span> <span class="ib-tag-desc">Getting Started…</span><button type="button" class="ib-tag-remove js-remove-tag" aria-label="Remove LO 1.1">&times;</button></span>
+              <span class="ib-tag-chip ib-tag-difficulty">Intermediate</span>
+              <div class="dropdown d-inline-block">
+                <button type="button" class="ib-tag-chip ib-tag-neutral dropdown-toggle js-level-val" data-bs-toggle="dropdown" title="Click to change Bloom's Level">L-2</button>
+                <ul class="dropdown-menu ib-context-menu">
+                  <li><a class="dropdown-item js-set-level" data-level="L-1" href="#">L-1: Remember</a></li>
+                  <li><a class="dropdown-item active js-set-level" data-level="L-2" href="#">L-2: Understand</a></li>
+                  <li><a class="dropdown-item js-set-level" data-level="L-3" href="#">L-3: Apply</a></li>
+                  <li><a class="dropdown-item js-set-level" data-level="L-4" href="#">L-4: Analyze</a></li>
+                  <li><a class="dropdown-item js-set-level" data-level="L-5" href="#">L-5: Evaluate</a></li>
+                </ul>
+              </div>
+              <span class="ib-tag-chip ib-tag-audit"><i class="bi bi-shield-check"></i>Audit: 100%</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="ib-status-dot-wrap ib-status-published"><span class="ib-dot ib-dot-published"></span>Published</span>
+            <div class="dropdown">
+              <button type="button" class="btn btn-sm text-secondary" data-bs-toggle="dropdown" aria-label="Item actions"><i class="bi bi-three-dots-vertical"></i></button>
+              <ul class="dropdown-menu dropdown-menu-end ib-context-menu">
+                <li><a class="dropdown-item js-kit-open-editor" href="#"><i class="bi bi-eye"></i>Open</a></li>
+                <li><a class="dropdown-item js-toast-action" data-msg="Create variation" href="#"><i class="bi bi-stars"></i>Create</a></li>
+                <li><a class="dropdown-item js-toast-action" data-msg="Assign item 1" href="#"><i class="bi bi-card-checklist"></i>Assign</a></li>
+                <li><a class="dropdown-item js-toast-action" data-msg="Show log" href="#"><i class="bi bi-journal-text"></i>Show Log</a></li>
+                <li><a class="dropdown-item js-toast-action" data-msg="Audit item 1" href="#"><i class="bi bi-shield-check"></i>Audit</a></li>
+                <li><a class="dropdown-item js-toast-action" data-msg="Tech check" href="#"><i class="bi bi-link-45deg"></i>Tech Check</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger js-toast-action" data-msg="Removed item 1" href="#"><i class="bi bi-trash"></i>Remove</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="ib-item-row">
+          <div class="ib-row-index-col">
+            <div class="d-flex align-items-center gap-2">
+              <input class="form-check-input m-0 js-row-check" type="checkbox" checked aria-label="Select item 3">
+              <span class="ib-row-num">3.</span>
+            </div>
+            <div class="ib-row-id mt-1">ID: 04EeB</div>
+          </div>
+          <div class="flex-grow-1">
+            <div class="ib-item-title mb-1"><i class="bi bi-file-earmark-text text-secondary me-1"></i>History of Python</div>
+            <div class="d-flex flex-wrap align-items-center gap-1 js-tag-list">
+              <span class="ib-row-num me-1">1.1</span>
+              <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-question-circle"></i>Knowledge Check</span>
+              <span class="ib-tag-chip ib-tag-lo"><span class="fw-semibold">LO 1.1</span> <button type="button" class="ib-tag-remove js-remove-tag" aria-label="Remove LO 1.1">&times;</button></span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="ib-status-dot-wrap ib-status-ready"><span class="ib-dot ib-dot-ready"></span>Ready to Publish</span>
+            <div class="dropdown">
+              <button type="button" class="btn btn-sm text-secondary" data-bs-toggle="dropdown" aria-label="Item actions"><i class="bi bi-three-dots-vertical"></i></button>
+              <ul class="dropdown-menu dropdown-menu-end ib-context-menu">
+                <li><a class="dropdown-item js-kit-open-editor" href="#"><i class="bi bi-eye"></i>Open</a></li>
+                <li><a class="dropdown-item text-danger js-toast-action" data-msg="Removed item 3" href="#"><i class="bi bi-trash"></i>Remove</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="ib-item-row">
+          <div class="ib-row-index-col">
+            <div class="d-flex align-items-center gap-2">
+              <input class="form-check-input m-0 js-row-check" type="checkbox" aria-label="Select item 4">
+              <span class="ib-row-num">4.</span>
+            </div>
+            <div class="ib-row-id mt-1">ID: 04Eeb</div>
+          </div>
+          <div class="flex-grow-1">
+            <div class="ib-item-title mb-1"><i class="bi bi-file-earmark-text text-secondary me-1"></i>Features of Python</div>
+            <div class="d-flex flex-wrap align-items-center gap-1 js-tag-list">
+              <span class="ib-row-num me-1">1.1</span>
+              <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-terminal"></i>Lab 1</span>
+              <span class="ib-tag-chip"><span class="fw-semibold">EO 1.2</span> <button type="button" class="ib-tag-remove js-remove-tag" aria-label="Remove EO 1.2">&times;</button></span>
+              <span class="ib-tag-chip ib-tag-lo"><span class="fw-semibold">LO 1.1</span> <button type="button" class="ib-tag-remove js-remove-tag" aria-label="Remove LO 1.1">&times;</button></span>
+              <span class="ib-tag-chip ib-tag-audit"><i class="bi bi-shield-check"></i>Audit: 100%</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="text-secondary small"><i class="bi bi-chat-left-text-fill me-1"></i>1</span>
+            <span class="ib-status-dot-wrap ib-status-sme"><span class="ib-dot ib-dot-sme"></span>SME</span>
+            <div class="dropdown">
+              <button type="button" class="btn btn-sm text-secondary" data-bs-toggle="dropdown" aria-label="Item actions"><i class="bi bi-three-dots-vertical"></i></button>
+              <ul class="dropdown-menu dropdown-menu-end ib-context-menu">
+                <li><a class="dropdown-item js-kit-open-editor" href="#"><i class="bi bi-eye"></i>Open</a></li>
+                <li><a class="dropdown-item js-toast-action" data-msg="View comments" href="#"><i class="bi bi-chat-left-text"></i>View Comment</a></li>
+                <li><a class="dropdown-item text-danger js-toast-action" data-msg="Removed item 4" href="#"><i class="bi bi-trash"></i>Remove</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Complete Item Row Badges, Chips & Statuses Catalog -->
+    <section class="showcase-section">
+      <h2 class="showcase-title">5. Item Row Badges, Chips &amp; Statuses Catalog</h2>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead class="table-light small text-secondary">
+            <tr>
+              <th>Category</th>
+              <th>Rule / Usage</th>
+              <th>Live Badges &amp; States</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-semibold text-nowrap">Activity Type</td>
+              <td class="small text-secondary">Single activity pill per item (<code>.ib-tag-chip.ib-tag-activity</code>)</td>
+              <td>
+                <div class="d-flex flex-wrap align-items-center gap-1">
+                  <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-book"></i>Book</span>
+                  <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-patch-question"></i>Quiz</span>
+                  <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-question-circle"></i>Knowledge Check</span>
+                  <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-terminal"></i>Lab</span>
+                  <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-card-text"></i>Glossary</span>
+                  <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-layers"></i>Cards</span>
+                  <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-clipboard"></i>Pre-Assessment</span>
+                  <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-clipboard-check"></i>Post-Assessment</span>
+                  <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-journal-check"></i>Test Prep</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-nowrap">Assignment Status</td>
+              <td class="small text-secondary">Assigned (removable on hover/click) or Unassigned state</td>
+              <td>
+                <div class="d-flex flex-wrap align-items-center gap-1">
+                  <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-patch-question"></i>Quiz<button type="button" class="ib-tag-remove js-toast-action" data-msg="Unassigned activity" aria-label="Unassign Quiz">&times;</button></span>
+                  <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-clipboard-check"></i>Post-Assessment<button type="button" class="ib-tag-remove js-toast-action" data-msg="Unassigned activity" aria-label="Unassign Post-Assessment">&times;</button></span>
+                  <span class="ib-tag-chip ib-tag-activity"><i class="bi bi-dash-circle"></i>Unassigned</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-nowrap">Exam Objectives (EO)</td>
+              <td class="small text-secondary">Max 1 per item; blue-tinted pill with truncated label &amp; <code>&times;</code></td>
+              <td>
+                <div class="d-flex flex-wrap align-items-center gap-1">
+                  <span class="ib-tag-chip"><span class="fw-semibold">EO 1.6</span> <span class="ib-tag-desc">Compare &amp; contrast&hellip;</span><button type="button" class="ib-tag-remove js-remove-tag" aria-label="Remove EO 1.6">&times;</button></span>
+                  <span class="ib-tag-chip"><span class="fw-semibold">EO 4.1</span> <span class="ib-tag-desc">Core Requirements&hellip;</span><button type="button" class="ib-tag-remove js-remove-tag" aria-label="Remove EO 4.1">&times;</button></span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-nowrap">Learning Objectives (LO)</td>
+              <td class="small text-secondary">Max 1 per item; neutral slate pill (<code>.ib-tag-lo</code>) &amp; <code>&times;</code></td>
+              <td>
+                <div class="d-flex flex-wrap align-items-center gap-1">
+                  <span class="ib-tag-chip ib-tag-lo"><span class="fw-semibold">LO 1.1</span> <span class="ib-tag-desc">Getting Started&hellip;</span><button type="button" class="ib-tag-remove js-remove-tag" aria-label="Remove LO 1.1">&times;</button></span>
+                  <span class="ib-tag-chip ib-tag-lo"><span class="fw-semibold">LO 1.3</span> <span class="ib-tag-desc">Basic Syntax&hellip;</span><button type="button" class="ib-tag-remove js-remove-tag" aria-label="Remove LO 1.3">&times;</button></span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-nowrap">Difficulty Level</td>
+              <td class="small text-secondary">Optional item complexity tier (<code>.ib-tag-difficulty</code>)</td>
+              <td>
+                <div class="d-flex flex-wrap align-items-center gap-1">
+                  <span class="ib-tag-chip ib-tag-difficulty">Beginner</span>
+                  <span class="ib-tag-chip ib-tag-difficulty">Intermediate</span>
+                  <span class="ib-tag-chip ib-tag-difficulty">Advanced</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-nowrap">Cognitive Level (Bloom's)</td>
+              <td class="small text-secondary">Interactive selector pill (<code>.ib-tag-neutral</code>) for L-1 to L-5</td>
+              <td>
+                <div class="d-flex flex-wrap align-items-center gap-1">
+                  <div class="dropdown d-inline-block">
+                    <button type="button" class="ib-tag-chip ib-tag-neutral dropdown-toggle" data-bs-toggle="dropdown"><span class="js-level-val">L-2</span></button>
+                    <ul class="dropdown-menu ib-context-menu">
+                      <li><a class="dropdown-item js-set-level" data-level="L-1" href="#">L-1: Remember</a></li>
+                      <li><a class="dropdown-item active js-set-level" data-level="L-2" href="#">L-2: Understand</a></li>
+                      <li><a class="dropdown-item js-set-level" data-level="L-3" href="#">L-3: Apply</a></li>
+                      <li><a class="dropdown-item js-set-level" data-level="L-4" href="#">L-4: Analyze</a></li>
+                      <li><a class="dropdown-item js-set-level" data-level="L-5" href="#">L-5: Evaluate</a></li>
+                    </ul>
+                  </div>
+                  <span class="ib-tag-chip ib-tag-neutral">L-1</span>
+                  <span class="ib-tag-chip ib-tag-neutral">L-2</span>
+                  <span class="ib-tag-chip ib-tag-neutral">L-3</span>
+                  <span class="ib-tag-chip ib-tag-neutral">L-4</span>
+                  <span class="ib-tag-chip ib-tag-neutral">L-5</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-nowrap">Audit Status</td>
+              <td class="small text-secondary">Automated quality verification score (<code>.ib-tag-audit</code>)</td>
+              <td>
+                <div class="d-flex flex-wrap align-items-center gap-1">
+                  <span class="ib-tag-chip ib-tag-audit"><i class="bi bi-shield-check"></i>Audit: 100%</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-nowrap">Publishing Status</td>
+              <td class="small text-secondary">Minimal status dot + text label on right rail of row</td>
+              <td>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                  <span class="ib-status-dot-wrap ib-status-published"><span class="ib-dot ib-dot-published"></span>Published</span>
+                  <span class="ib-status-dot-wrap ib-status-ready"><span class="ib-dot ib-dot-ready"></span>Ready to Publish</span>
+                  <span class="ib-status-dot-wrap ib-status-draft"><span class="ib-dot ib-dot-draft"></span>Draft</span>
+                  <span class="ib-status-dot-wrap ib-status-sme"><span class="ib-dot ib-dot-sme"></span>SME</span>
+                  <span class="ib-status-dot-wrap ib-status-proposed"><span class="ib-dot ib-dot-proposed"></span>Proposed</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-nowrap">Identity &amp; Meta</td>
+              <td class="small text-secondary">Sequence, GUID, section code, modality glyph, comment count &amp; custom star</td>
+              <td>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                  <span class="ib-row-num">1.</span>
+                  <span class="ib-row-id">ID: 04Eca</span>
+                  <span class="ib-row-num">1.1</span>
+                  <span class="text-secondary small"><i class="bi bi-file-earmark-text me-1"></i>Card</span>
+                  <span class="text-secondary small"><i class="bi bi-list-ul me-1"></i>MCQ</span>
+                  <span class="text-secondary small"><i class="bi bi-terminal me-1"></i>Lab</span>
+                  <span class="text-secondary small"><i class="bi bi-chat-left-text-fill me-1"></i>1</span>
+                  <span class="text-secondary small"><i class="bi bi-star-fill text-warning me-1"></i>Custom Outline</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Modal Framework (.ib-modal) -->
+    <section class="showcase-section">
+      <h2 class="showcase-title">6. Modal Framework (Text-Only Header, Clean White Footer, 3 Standard Sizes)</h2>
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#addLessonModal" data-add-mode="top">
+          Open Form Modal (500px)
+        </button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#kitEditModal" data-edit-kind="Lesson">
+          Open Edit Modal (500px)
+        </button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#kitSourceModal">
+          Open Export / Import Modal (500px)
+        </button>
+        <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#kitConfirmModal" data-remove-kind="lesson">
+          Open Remove Modal (420px)
+        </button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#kitNumberingModal">
+          Open Numbering Modal (420px)
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#kitLargeModal">
+          Open Workspace Modal (800px)
+        </button>
+      </div>
+
+      <div class="p-3 border rounded bg-light small text-secondary">
+        <div class="fw-semibold text-dark mb-1">Standard Modal Contract (<code>.ib-modal</code>):</div>
+        <ul class="mb-0 ps-3">
+          <li><strong>Header:</strong> Text-only (<code>16px / 600</code> title + optional <code>12px</code> subtitle), clean white background, <code>1px</code> bottom border, hybrid <code>12px</code> close button (centered on 1-line headers, top-aligned with title when subtitle is present).</li>
+          <li><strong>Body:</strong> <code>20px</code> padding, <code>14px</code> body text, <code>13px / 500</code> labels, <code>13px</code> controls with subtle blue focus ring; tab switchers keep a single static CTA (<code>Add</code> without icon).</li>
+          <li><strong>Footer:</strong> Clean white (<code>#ffffff</code>), <code>1px</code> top border, <code>8px</code> gap, plain text CTAs (<code>Cancel</code>, <code>Save</code> / <code>Add</code> / <code>Open in Editor</code> / <code>Download Source (.doc)</code> / <code>Download PDF</code> / <code>Remove</code>).</li>
+          <li><strong>Sizes:</strong> Confirm (<code>.ib-modal-confirm</code> &bull; <code>420px</code>), Standard Form / Edit (default &bull; <code>500px</code>), Workspace (<code>.modal-lg</code> &bull; <code>800px</code>).</li>
+        </ul>
+      </div>
+    </section>
+      </div>
+
+      <!-- Typography & Scale Tab -->
+      <div class="tab-pane fade" id="typographyTabPane" role="tabpanel" aria-labelledby="typography-tab">
+        <section class="showcase-section">
+          <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+            <h2 class="showcase-title border-0 pb-0 mb-0">Typography &amp; Font Weight Scale (Auto-Synced from <code>item-bank-components.css</code>)</h2>
+            <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle"><i class="bi bi-arrow-repeat me-1"></i>Live CSS Sync</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light small text-secondary">
+                <tr>
+                  <th>Purpose / Element</th>
+                  <th>CSS Token / Class</th>
+                  <th>Computed Size</th>
+                  <th>Computed Weight</th>
+                  <th>Live Specimen</th>
+                </tr>
+              </thead>
+              <tbody id="typographyTableBody">
+                <tr class="js-typo-row">
+                  <td class="fw-semibold">Page Title</td>
+                  <td><code>--ib-fs-title</code> / <code>.ib-page-title</code></td>
+                  <td class="js-typo-size"></td>
+                  <td class="js-typo-weight"></td>
+                  <td><span class="ib-page-title js-typo-specimen">Item bank</span></td>
+                </tr>
+                <tr class="js-typo-row">
+                  <td class="fw-semibold">Eyebrow / Group Label</td>
+                  <td><code>--ib-fs-meta</code> / <code>.ib-eyebrow</code>, <code>.ib-type-label</code></td>
+                  <td class="js-typo-size"></td>
+                  <td class="js-typo-weight"></td>
+                  <td><span class="ib-eyebrow js-typo-specimen">Course Workspace</span></td>
+                </tr>
+                <tr class="js-typo-row">
+                  <td class="fw-semibold">List Breadcrumb &amp; Lesson Header</td>
+                  <td><code>--ib-fs-item</code> / <code>.ib-list-heading</code></td>
+                  <td class="js-typo-size"></td>
+                  <td class="js-typo-weight"></td>
+                  <td><span class="ib-list-heading js-typo-specimen">1. Introduction &bull; Lesson 1.1</span></td>
+                </tr>
+                <tr class="js-typo-row">
+                  <td class="fw-semibold">Item Question / Title</td>
+                  <td><code>--ib-fs-item</code> / <code>.ib-item-title</code></td>
+                  <td class="js-typo-size"></td>
+                  <td class="js-typo-weight"></td>
+                  <td><span class="ib-item-title js-typo-specimen">Introduction to Python</span></td>
+                </tr>
+                <tr class="js-typo-row">
+                  <td class="fw-semibold">Section List Row</td>
+                  <td><code>--ib-fs-control</code> / <code>.ib-section-row</code></td>
+                  <td class="js-typo-size"></td>
+                  <td class="js-typo-weight"></td>
+                  <td><div class="ib-section-row border-0 p-0 js-typo-specimen">1.2 Getting Started with Python</div></td>
+                </tr>
+                <tr class="js-typo-row">
+                  <td class="fw-semibold">Input Field, Tabs &amp; Buttons</td>
+                  <td><code>--ib-fs-control</code> / <code>.ib-search-group</code>, <code>.btn-sm</code></td>
+                  <td class="js-typo-size"></td>
+                  <td class="js-typo-weight"></td>
+                  <td>
+                    <button type="button" class="btn btn-primary btn-sm js-typo-specimen">Add Item</button>
+                  </td>
+                </tr>
+                <tr class="js-typo-row">
+                  <td class="fw-semibold">Dropdown Menu Item</td>
+                  <td><code>--ib-fs-control</code> / <code>.ib-context-menu .dropdown-item</code></td>
+                  <td class="js-typo-size"></td>
+                  <td class="js-typo-weight"></td>
+                  <td><div class="ib-context-menu border-0 shadow-none p-0"><span class="dropdown-item p-0 js-typo-specimen">Open / Assign / Remove</span></div></td>
+                </tr>
+                <tr class="js-typo-row">
+                  <td class="fw-semibold">Row Sequence &amp; Selection Count</td>
+                  <td><code>--ib-fs-control</code> / <code>.ib-row-num</code>, <code>.ib-selection-count</code></td>
+                  <td class="js-typo-size"></td>
+                  <td class="js-typo-weight"></td>
+                  <td><span class="ib-row-num me-2 js-typo-specimen">1.</span> <span class="ib-selection-count">2 Selected</span></td>
+                </tr>
+                <tr class="js-typo-row">
+                  <td class="fw-semibold">Status Indicator</td>
+                  <td><code>--ib-fs-control</code> / <code>.ib-status-dot-wrap</code></td>
+                  <td class="js-typo-size"></td>
+                  <td class="js-typo-weight"></td>
+                  <td><span class="ib-status-dot-wrap ib-status-published js-typo-specimen"><span class="ib-dot ib-dot-published"></span>Published</span></td>
+                </tr>
+                <tr class="js-typo-row">
+                  <td class="fw-semibold">Tag Chips</td>
+                  <td><code>--ib-fs-badge</code> / <code>--ib-fw-chip</code> / <code>.ib-tag-chip</code></td>
+                  <td class="js-typo-size"></td>
+                  <td class="js-typo-weight"></td>
+                  <td>
+                    <span class="ib-tag-chip ib-tag-activity js-typo-specimen"><i class="bi bi-terminal"></i>Lab 1</span>
+                    <span class="ib-tag-chip">EO 1.6</span>
+                    <span class="ib-tag-chip ib-tag-lo">LO 1.1</span>
+                    <span class="ib-tag-chip ib-tag-audit">Audit: 100%</span>
+                  </td>
+                </tr>
+                <tr class="js-typo-row">
+                  <td class="fw-semibold">Count Badges</td>
+                  <td><code>--ib-fs-badge</code> / <code>--ib-fw-badge</code> / <code>.ib-count-badge</code></td>
+                  <td class="js-typo-size"></td>
+                  <td class="js-typo-weight"></td>
+                  <td>
+                    <span class="ib-count-badge js-typo-specimen">48</span>
+                  </td>
+                </tr>
+                <tr class="js-typo-row">
+                  <td class="fw-semibold">Metadata / Item ID</td>
+                  <td><code>--ib-fs-meta</code> / <code>.ib-row-id</code></td>
+                  <td class="js-typo-size"></td>
+                  <td class="js-typo-weight"></td>
+                  <td><span class="ib-row-id js-typo-specimen">ID: 04Eca</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Lesson / Part / Section Modal (Standard Form: 500px) -->
+  <div class="modal fade ib-modal" id="addLessonModal" tabindex="-1" aria-labelledby="addLessonModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="addLessonModalLabel">Add Lesson or Part</h2>
+            <div class="ib-modal-subtitle">Create a custom item inside the course outline.</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="ib-sidebar-segmented w-100 mb-3" role="group" aria-label="Select item type">
+            <button type="button" class="btn flex-fill active js-kit-add-type" data-type="lesson">Lesson</button>
+            <button type="button" class="btn flex-fill js-kit-add-type" data-type="part">Part</button>
+            <button type="button" class="btn flex-fill js-kit-add-type" data-type="section">Section</button>
+          </div>
+          <label id="kitNewLessonLabel" for="kitNewLessonTitle" class="form-label">Lesson Title</label>
+          <input id="kitNewLessonTitle" type="text" class="form-control" placeholder="e.g. Exam Prep Tips">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="kitConfirmAddLesson" type="button" class="btn btn-primary" data-bs-dismiss="modal">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Lesson / Section Modal (Standard Form: 500px) -->
+  <div class="modal fade ib-modal" id="kitEditModal" tabindex="-1" aria-labelledby="kitEditModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="kitEditModalLabel">Edit Lesson</h2>
+            <div class="ib-modal-subtitle" id="kitEditModalSubtitle">Update the lesson name or open it in the editor.</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label id="kitEditLabel" for="kitEditNameInput" class="form-label">Lesson Name</label>
+          <input id="kitEditNameInput" type="text" class="form-control" placeholder="e.g. 1. Introduction" autocomplete="off">
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button id="kitEditOpenEditorBtn" type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Open in Editor</button>
+          <div class="d-flex align-items-center gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button id="kitEditSaveBtn" type="button" class="btn btn-primary" data-bs-dismiss="modal">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export / Import Source Modal (Standard Form: 500px) -->
+  <div class="modal fade ib-modal" id="kitSourceModal" tabindex="-1" aria-labelledby="kitSourceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="kitSourceModalLabel">Export / Import Source</h2>
+            <div class="ib-modal-subtitle" id="kitSourceModalSubtitle">1. Introduction &bull; Edit GUIDs, select content type, or import a document.</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="kitSourceContentType" class="form-label">Content Type</label>
+            <select id="kitSourceContentType" class="form-select">
+              <option value="all" selected>All Content Types</option>
+              <option value="card">Reading Cards / Book</option>
+              <option value="quiz">Quiz Items</option>
+              <option value="lab">Interactive Labs</option>
+              <option value="glossary">Glossary</option>
+              <option value="knowledge-check">Knowledge Checks</option>
+              <option value="test-prep">Test Prep</option>
+            </select>
+          </div>
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <label for="kitSourceGuidInput" class="form-label mb-0">Custom Item IDs / GUIDs</label>
+              <span class="badge bg-light text-secondary border" id="kitSourceGuidCount">2 IDs</span>
+            </div>
+            <input id="kitSourceGuidInput" type="text" class="form-control" value="04Eca, 04Ecb" placeholder="Enter multiple IDs separated by commas (e.g. 04Eca, 04Ecb)">
+            <div class="d-flex flex-wrap gap-1 mt-2" id="kitSourceGuidList"></div>
+          </div>
+          <div class="d-flex align-items-center gap-2 my-3 text-secondary small">
+            <hr class="flex-grow-1 m-0">
+            <span class="ib-eyebrow">OR</span>
+            <hr class="flex-grow-1 m-0">
+          </div>
+          <div>
+            <label for="kitSourceImportDoc" class="form-label">Import Doc</label>
+            <input id="kitSourceImportDoc" type="file" class="form-control" accept=".doc,.docx,.html,.txt">
+            <div class="small text-secondary mt-1 d-none" id="kitSourceImportedFile"></div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <div class="d-flex align-items-center gap-2">
+            <button id="kitDownloadDocBtn" type="button" class="btn btn-outline-secondary">Download Source (.doc)</button>
+            <button id="kitDownloadPdfBtn" type="button" class="btn btn-primary">Download PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm / Remove Modal (420px) -->
+  <div class="modal fade ib-modal ib-modal-confirm" id="kitConfirmModal" tabindex="-1" aria-labelledby="kitConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="kitConfirmModalLabel">Remove Lesson</h2>
+            <div class="ib-modal-subtitle">Confirm permanent removal from the course outline.</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" id="kitConfirmMessage"><strong id="kitRemoveTargetName">Introduction</strong> and all items added to this <span id="kitRemoveKindWord">lesson</span> will be removed. Do you want to continue?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="kitConfirmRemoveBtn" type="button" class="btn btn-danger" data-bs-dismiss="modal">Remove</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Numbering Confirmation Modal (420px) -->
+  <div class="modal fade ib-modal ib-modal-confirm" id="kitNumberingModal" tabindex="-1" aria-labelledby="kitNumberingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="kitNumberingModalLabel">Change Numbering</h2>
+            <div class="ib-modal-subtitle" id="kitNumberingModalSubtitle">1. Introduction &bull; Update outline numbering mode.</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">Are you sure you want to change the numbering?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="kitConfirmNumberingBtn" type="button" class="btn btn-primary" data-bs-dismiss="modal">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workspace / Large Modal (800px) -->
+  <div class="modal fade ib-modal" id="kitLargeModal" tabindex="-1" aria-labelledby="kitLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="kitLargeModalLabel">Assign Curriculum &amp; Objectives</h2>
+            <div class="ib-modal-subtitle">Map selected item to curriculum section, activity bucket, and objectives.</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="kitLargeLesson" class="form-label">Chapter / Lesson</label>
+              <select id="kitLargeLesson" class="form-select">
+                <option selected>1. Introduction</option>
+                <option>2. Python Basics</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="kitLargeSection" class="form-label">Section / Sub-topic</label>
+              <select id="kitLargeSection" class="form-select">
+                <option selected>1.1 About Python</option>
+                <option>1.2 Getting Started with Python</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="kitLargeEo" class="form-label">Exam Objective</label>
+              <select id="kitLargeEo" class="form-select">
+                <option selected>EO 1.6 Compare &amp; contrast data types</option>
+                <option>EO 1.2 Understand Python syntax</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="kitLargeLo" class="form-label">Learning Objective</label>
+              <select id="kitLargeLo" class="form-select">
+                <option selected>LO 1.1 Getting Started with Variables</option>
+                <option>LO 1.2 Basic Syntax</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary js-toast-action" data-msg="Saved workspace modal changes" data-bs-dismiss="modal">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Feedback Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="actionToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div id="actionToastBody" class="toast-body small">Action triggered</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+
+    const actionToast = new bootstrap.Toast(document.getElementById('actionToast'), { delay: 1800 });
+    const toastBody = document.getElementById('actionToastBody');
+    function showToast(msg) {
+      toastBody.textContent = msg;
+      actionToast.show();
+    }
+
+    // Mode switcher, Scope pills & Type links
+    const bookModeBtn = document.getElementById('bookModeBtn');
+    const itemsModeBtn = document.querySelector('.js-mode-btn');
+    if (itemsModeBtn) {
+      itemsModeBtn.addEventListener('click', () => {
+        itemsModeBtn.classList.add('active');
+        if (bookModeBtn) bookModeBtn.classList.remove('active');
+        showToast('Mode: Items');
+      });
+    }
+    document.querySelectorAll('.js-book-opt').forEach((opt) => {
+      opt.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.js-book-opt').forEach((o) => o.classList.remove('active'));
+        opt.classList.add('active');
+        if (itemsModeBtn) itemsModeBtn.classList.remove('active');
+        if (bookModeBtn) {
+          bookModeBtn.classList.add('active');
+          bookModeBtn.innerHTML = `<i class="bi bi-book me-1"></i>${opt.dataset.label}`;
+        }
+        showToast(`Mode: ${opt.dataset.label}`);
+      });
+    });
+
+    document.querySelectorAll('.js-scope-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.js-scope-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.js-type-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('.ib-type-nav .nav-link').forEach((l) => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.js-type-dropdown-opt').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll('.ib-type-nav .nav-link').forEach((l) => l.classList.remove('active'));
+        const toggle = opt.closest('.dropdown').querySelector('.dropdown-toggle');
+        if (toggle) toggle.classList.add('active');
+      });
+    });
+
+    // Advanced Filters Drawer
+    const advPanel = document.getElementById('advancedFiltersPanel');
+    document.getElementById('toggleAdvancedBtn').addEventListener('click', () => advPanel.classList.toggle('d-none'));
+    document.getElementById('closeAdvancedBtn').addEventListener('click', () => {
+      advPanel.classList.add('d-none');
+      showToast('Advanced filters applied');
+    });
+
+    // Outline Tabs, Mini-Rail Collapse/Expand, Filter & Add Lesson
+    const kitOutlinePanel = document.getElementById('kitOutlinePanel');
+    const kitSidebarMini = document.getElementById('kitSidebarMini');
+    const kitCollapseBtn = document.getElementById('kitCollapseSidebarBtn');
+    const kitExpandBtn = document.getElementById('kitExpandSidebarBtn');
+    const kitTabLessons = document.getElementById('kitTabLessons');
+    const kitTabSkill = document.getElementById('kitTabSkill');
+    const kitMiniTabLessons = document.getElementById('kitMiniTabLessons');
+    const kitMiniTabSkill = document.getElementById('kitMiniTabSkill');
+    const kitLessonsView = document.getElementById('kitLessonsView');
+    const kitSkillView = document.getElementById('kitSkillView');
+
+    function setKitSidebarView(view) {
+      const isLessons = view === 'lessons';
+      kitTabLessons.classList.toggle('active', isLessons);
+      kitTabSkill.classList.toggle('active', !isLessons);
+      kitMiniTabLessons?.classList.toggle('active', isLessons);
+      kitMiniTabSkill?.classList.toggle('active', !isLessons);
+      kitLessonsView.classList.toggle('d-none', !isLessons);
+      kitSkillView.classList.toggle('d-none', isLessons);
+    }
+    kitTabLessons.addEventListener('click', () => setKitSidebarView('lessons'));
+    kitTabSkill.addEventListener('click', () => setKitSidebarView('skill'));
+    kitMiniTabLessons?.addEventListener('click', () => setKitSidebarView('lessons'));
+    kitMiniTabSkill?.addEventListener('click', () => setKitSidebarView('skill'));
+
+    kitCollapseBtn?.addEventListener('click', () => {
+      kitOutlinePanel?.classList.add('d-none');
+      kitSidebarMini?.classList.remove('d-none');
+    });
+    kitExpandBtn?.addEventListener('click', () => {
+      kitSidebarMini?.classList.add('d-none');
+      kitOutlinePanel?.classList.remove('d-none');
+    });
+    document.querySelectorAll('.js-kit-mini-num').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.js-kit-mini-num').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        showToast(`Selected ${btn.getAttribute('title')}`);
+      });
+    });
+
+    document.getElementById('kitLessonFilter').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.js-kit-section').forEach((row) => {
+        row.classList.toggle('d-none', q !== '' && !row.textContent.toLowerCase().includes(q));
+      });
+    });
+
+    document.querySelectorAll('.js-stop-collapse').forEach((el) => {
+      el.addEventListener('click', (e) => e.stopPropagation());
+    });
+
+    kitLessonsView.addEventListener('click', (e) => {
+      const row = e.target.closest('.js-kit-section');
+      if (!row || e.target.closest('.dropdown')) return;
+      document.querySelectorAll('.js-kit-section').forEach((r) => r.classList.remove('is-active'));
+      row.classList.add('is-active');
+    });
+
+    let kitAddItemType = 'lesson';
+    const addLessonModalEl = document.getElementById('addLessonModal');
+    const addLessonModalLabel = document.getElementById('addLessonModalLabel');
+    const kitNewLessonLabel = document.getElementById('kitNewLessonLabel');
+    const kitNewLessonTitle = document.getElementById('kitNewLessonTitle');
+    const kitConfirmAddLesson = document.getElementById('kitConfirmAddLesson');
+
+    function setKitAddType(type) {
+      kitAddItemType = type || 'lesson';
+      document.querySelectorAll('.js-kit-add-type').forEach((b) => {
+        b.classList.toggle('active', b.dataset.type === kitAddItemType);
+      });
+      const cap = kitAddItemType.charAt(0).toUpperCase() + kitAddItemType.slice(1);
+      if (kitNewLessonLabel) kitNewLessonLabel.textContent = `${cap} Title`;
+      if (kitNewLessonTitle) {
+        kitNewLessonTitle.placeholder = kitAddItemType === 'part'
+          ? 'e.g. Module 2: Data Structures'
+          : (kitAddItemType === 'section' ? 'e.g. Practice Walkthrough' : 'e.g. Exam Prep Tips');
+      }
+    }
+
+    if (addLessonModalEl) {
+      addLessonModalEl.addEventListener('show.bs.modal', (e) => {
+        const trigger = e.relatedTarget;
+        const allowSection = trigger?.dataset?.addMode === 'below';
+        const secBtn = addLessonModalEl.querySelector('.js-kit-add-type[data-type="section"]');
+        if (secBtn) secBtn.classList.toggle('d-none', !allowSection);
+        if (addLessonModalLabel) addLessonModalLabel.textContent = allowSection ? 'Add Below' : 'Add Lesson or Part';
+        const defaultType = allowSection ? (trigger?.dataset?.defaultType || 'lesson') : 'lesson';
+        setKitAddType(defaultType);
+      });
+    }
+
+    document.querySelectorAll('.js-kit-add-type').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setKitAddType(btn.dataset.type || 'lesson');
+      });
+    });
+
+    kitConfirmAddLesson.addEventListener('click', () => {
+      const title = kitNewLessonTitle.value.trim();
+      if (!title) return;
+      const cap = kitAddItemType.charAt(0).toUpperCase() + kitAddItemType.slice(1);
+      let createdEl = null;
+
+      if (kitAddItemType === 'part') {
+        const div = document.createElement('div');
+        div.className = 'px-3 py-2 bg-light border-bottom small fw-semibold text-uppercase text-secondary d-flex align-items-center justify-content-between';
+        div.innerHTML = `<span class="d-flex align-items-center gap-2"><i class="bi bi-star-fill text-warning" data-bs-toggle="tooltip" title="Custom Created Part"></i><span>${title}</span></span><span class="badge bg-secondary-subtle text-secondary border">PART</span>`;
+        kitLessonsView.appendChild(div);
+        createdEl = div;
+      } else if (kitAddItemType === 'section') {
+        const lessonOneDrawer = document.getElementById('kitLessonOne');
+        const div = document.createElement('div');
+        div.className = 'ib-section-row js-kit-section';
+        div.innerHTML = `<span class="d-inline-flex align-items-center gap-2"><i class="bi bi-star-fill text-warning" data-bs-toggle="tooltip" title="Custom Created Section"></i><span>${title}</span></span>`;
+        (lessonOneDrawer || kitLessonsView).appendChild(div);
+        createdEl = div;
+      } else {
+        const div = document.createElement('div');
+        div.className = 'ib-lesson-header';
+        div.innerHTML = `<div class="d-flex align-items-center gap-2"><i class="bi bi-star-fill text-warning" data-bs-toggle="tooltip" title="Custom Created Lesson"></i><span>${title}</span></div><span class="ib-count-badge">0</span>`;
+        kitLessonsView.appendChild(div);
+        createdEl = div;
+      }
+
+      createdEl?.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+      kitNewLessonTitle.value = '';
+      showToast(`Added Custom ${cap}: "${title}"`);
+    });
+
+    // Edit Lesson / Section Modal (#kitEditModal)
+    const kitEditModalEl = document.getElementById('kitEditModal');
+    const kitEditModalLabel = document.getElementById('kitEditModalLabel');
+    const kitEditLabel = document.getElementById('kitEditLabel');
+    const kitEditNameInput = document.getElementById('kitEditNameInput');
+    const kitEditSaveBtn = document.getElementById('kitEditSaveBtn');
+    const kitEditOpenEditorBtn = document.getElementById('kitEditOpenEditorBtn');
+    let kitEditTargetSpan = null;
+    let kitEditKind = 'Lesson';
+
+    if (kitEditModalEl) {
+      kitEditModalEl.addEventListener('show.bs.modal', (e) => {
+        const trigger = e.relatedTarget;
+        kitEditKind = trigger?.dataset?.editKind || 'Lesson';
+        const row = trigger?.closest('.ib-section-row, .ib-lesson-header');
+        kitEditTargetSpan = row
+          ? (row.querySelector('.d-flex.align-items-center.gap-2 > span:last-child') || row.querySelector(':scope > span'))
+          : document.querySelector('#kitLessonsView .ib-lesson-header span');
+        if (kitEditModalLabel) kitEditModalLabel.textContent = `Edit ${kitEditKind}`;
+        if (kitEditLabel) kitEditLabel.textContent = `${kitEditKind} Name`;
+        if (kitEditNameInput) kitEditNameInput.value = kitEditTargetSpan?.textContent?.trim() || '1. Introduction';
+      });
+      kitEditModalEl.addEventListener('shown.bs.modal', () => {
+        kitEditNameInput?.focus();
+        kitEditNameInput?.select();
+      });
+    }
+
+    kitEditSaveBtn?.addEventListener('click', () => {
+      const nextName = kitEditNameInput?.value.trim();
+      if (!nextName) return;
+      if (kitEditTargetSpan) kitEditTargetSpan.textContent = nextName;
+      showToast(`Saved ${kitEditKind}: "${nextName}"`);
+    });
+
+    kitEditOpenEditorBtn?.addEventListener('click', () => {
+      const nextName = kitEditNameInput?.value.trim();
+      if (nextName && kitEditTargetSpan) kitEditTargetSpan.textContent = nextName;
+      showToast(`Opening "${nextName || kitEditTargetSpan?.textContent?.trim() || 'Lesson'}" in Editor`);
+    });
+
+    // Remove Outline Confirmation Modal (#kitConfirmModal)
+    const kitConfirmModalEl = document.getElementById('kitConfirmModal');
+    const kitConfirmModalLabel = document.getElementById('kitConfirmModalLabel');
+    const kitRemoveTargetName = document.getElementById('kitRemoveTargetName');
+    const kitRemoveKindWord = document.getElementById('kitRemoveKindWord');
+    const kitConfirmRemoveBtn = document.getElementById('kitConfirmRemoveBtn');
+    let kitRemoveTargetEl = null;
+    let kitRemoveCleanName = 'Introduction';
+
+    if (kitConfirmModalEl) {
+      kitConfirmModalEl.addEventListener('show.bs.modal', (e) => {
+        const trigger = e.relatedTarget;
+        const kind = trigger?.dataset?.removeKind === 'section' ? 'section' : 'lesson';
+        const row = trigger?.closest('.ib-section-row, .ib-lesson-header');
+        kitRemoveTargetEl = row || null;
+        const rawTitle = row
+          ? (row.querySelector('.d-flex.align-items-center.gap-2 > span:last-child') || row.querySelector(':scope > span'))?.textContent?.trim()
+          : 'Introduction';
+        kitRemoveCleanName = (rawTitle || 'Introduction').replace(/^\d+(?:\.\d+)?\s*/, '').trim() || 'Introduction';
+        if (kitConfirmModalLabel) kitConfirmModalLabel.textContent = kind === 'section' ? 'Remove Section' : 'Remove Lesson';
+        if (kitRemoveTargetName) kitRemoveTargetName.textContent = kitRemoveCleanName;
+        if (kitRemoveKindWord) kitRemoveKindWord.textContent = kind;
+      });
+    }
+
+    kitConfirmRemoveBtn?.addEventListener('click', () => {
+      if (kitRemoveTargetEl) {
+        if (kitRemoveTargetEl.classList.contains('ib-lesson-header')) {
+          const targetDrawerSel = kitRemoveTargetEl.getAttribute('data-bs-target');
+          if (targetDrawerSel) document.querySelector(targetDrawerSel)?.remove();
+        }
+        kitRemoveTargetEl.remove();
+        kitRemoveTargetEl = null;
+      }
+      showToast(`Removed "${kitRemoveCleanName}"`);
+    });
+
+    // Export / Import Source Modal (#kitSourceModal)
+    const kitSourceModalEl = document.getElementById('kitSourceModal');
+    const kitSourceModalSubtitle = document.getElementById('kitSourceModalSubtitle');
+    const kitSourceContentType = document.getElementById('kitSourceContentType');
+    const kitSourceGuidInput = document.getElementById('kitSourceGuidInput');
+    const kitSourceGuidList = document.getElementById('kitSourceGuidList');
+    const kitSourceGuidCount = document.getElementById('kitSourceGuidCount');
+    const kitSourceImportDoc = document.getElementById('kitSourceImportDoc');
+    const kitSourceImportedFile = document.getElementById('kitSourceImportedFile');
+    let kitSourceLessonTitle = '1. Introduction';
+
+    function parseSourceGuids(val) {
+      return Array.from(new Set(String(val || '').split(/[\s,;]+/).map((s) => s.trim()).filter(Boolean)));
+    }
+
+    function renderKitSourceGuids() {
+      if (!kitSourceGuidInput || !kitSourceGuidList) return;
+      const guids = parseSourceGuids(kitSourceGuidInput.value);
+      if (kitSourceGuidCount) kitSourceGuidCount.textContent = `${guids.length} ID${guids.length === 1 ? '' : 's'}`;
+      kitSourceGuidList.innerHTML = '';
+      guids.forEach((guid) => {
+        const chip = document.createElement('span');
+        chip.className = 'ib-tag-chip';
+        chip.innerHTML = `<span class="fw-semibold">${guid}</span><button type="button" class="ib-tag-remove" data-guid="${guid}" aria-label="Remove ${guid}">&times;</button>`;
+        kitSourceGuidList.appendChild(chip);
+      });
+    }
+
+    kitSourceGuidInput?.addEventListener('input', renderKitSourceGuids);
+    kitSourceGuidList?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ib-tag-remove[data-guid]');
+      if (!btn || !kitSourceGuidInput) return;
+      const targetGuid = btn.dataset.guid;
+      const next = parseSourceGuids(kitSourceGuidInput.value).filter((g) => g !== targetGuid);
+      kitSourceGuidInput.value = next.join(', ');
+      renderKitSourceGuids();
+    });
+    kitSourceImportDoc?.addEventListener('change', () => {
+      const file = kitSourceImportDoc.files?.[0];
+      if (!kitSourceImportedFile) return;
+      if (file) {
+        kitSourceImportedFile.textContent = `Imported document: ${file.name}`;
+        kitSourceImportedFile.classList.remove('d-none');
+      } else {
+        kitSourceImportedFile.classList.add('d-none');
+      }
+    });
+    if (kitSourceModalEl) {
+      kitSourceModalEl.addEventListener('show.bs.modal', (e) => {
+        const row = e.relatedTarget?.closest('.ib-lesson-header');
+        kitSourceLessonTitle = row
+          ? (row.querySelector('.d-flex.align-items-center.gap-2 > span:last-child') || row.querySelector(':scope > span'))?.textContent?.trim() || '1. Introduction'
+          : '1. Introduction';
+        if (kitSourceModalSubtitle) {
+          kitSourceModalSubtitle.textContent = `${kitSourceLessonTitle} • Edit GUIDs, select content type, or import a document.`;
+        }
+        renderKitSourceGuids();
+      });
+    }
+    renderKitSourceGuids();
+
+    document.getElementById('kitDownloadDocBtn')?.addEventListener('click', () => {
+      const guids = parseSourceGuids(kitSourceGuidInput?.value);
+      const docName = kitSourceImportDoc?.files?.[0]?.name || 'None';
+      showToast(`Downloading .doc source for ${kitSourceLessonTitle} (${guids.length} GUIDs, Doc: ${docName})`);
+    });
+    document.getElementById('kitDownloadPdfBtn')?.addEventListener('click', () => {
+      const guids = parseSourceGuids(kitSourceGuidInput?.value);
+      showToast(`Downloading PDF for ${kitSourceLessonTitle} (${guids.length} GUIDs)`);
+    });
+
+    // Numbering Confirmation Modal (#kitNumberingModal)
+    const kitNumberingModalEl = document.getElementById('kitNumberingModal');
+    const kitNumberingSubtitle = document.getElementById('kitNumberingModalSubtitle');
+    const kitConfirmNumberingBtn = document.getElementById('kitConfirmNumberingBtn');
+    let kitNumberingRow = null;
+    let kitNumberingTrigger = null;
+
+    if (kitNumberingModalEl) {
+      kitNumberingModalEl.addEventListener('show.bs.modal', (e) => {
+        kitNumberingTrigger = e.relatedTarget || null;
+        kitNumberingRow = kitNumberingTrigger?.closest('.ib-section-row, .ib-lesson-header') || null;
+        const rowTitle = kitNumberingRow
+          ? (kitNumberingRow.querySelector('.d-flex.align-items-center.gap-2 > span:last-child') || kitNumberingRow.querySelector(':scope > span'))?.textContent?.trim() || '1. Introduction'
+          : '1. Introduction';
+        if (kitNumberingSubtitle) {
+          kitNumberingSubtitle.textContent = `${rowTitle} • Update outline numbering mode.`;
+        }
+      });
+    }
+
+    kitConfirmNumberingBtn?.addEventListener('click', () => {
+      if (kitNumberingRow) {
+        const isUnnumbered = kitNumberingRow.classList.toggle('is-unnumbered');
+        if (kitNumberingTrigger) {
+          kitNumberingTrigger.innerHTML = isUnnumbered
+            ? '<i class="bi bi-list-ol"></i>Mark as Numbered'
+            : '<i class="bi bi-hash"></i>Mark as Unnumbered';
+        }
+        showToast(isUnnumbered ? 'Marked as unnumbered' : 'Restored numbering');
+      } else {
+        showToast('Numbering updated');
+      }
+    });
+
+    // Search Clear Button, Skill Sub-tabs, Level Picker & Copy GUID
+    const kitSearchInput = document.getElementById('kitItemSearchInput');
+    const kitClearBtn = document.getElementById('kitClearSearchBtn');
+    kitSearchInput.addEventListener('input', () => {
+      kitClearBtn.classList.toggle('d-none', kitSearchInput.value.trim() === '');
+    });
+    kitClearBtn.addEventListener('click', () => {
+      kitSearchInput.value = '';
+      kitClearBtn.classList.add('d-none');
+      kitSearchInput.focus();
+    });
+
+    document.querySelectorAll('.js-skill-subtab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.js-skill-subtab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.js-set-level').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const dropdown = btn.closest('.dropdown');
+        const val = dropdown.querySelector('.js-level-val');
+        dropdown.querySelectorAll('.js-set-level').forEach((item) => item.classList.remove('active'));
+        btn.classList.add('active');
+        if (val) val.textContent = btn.dataset.level;
+        showToast(`Level set to ${btn.dataset.level}`);
+      });
+    });
+
+    document.querySelectorAll('.js-kit-open-editor').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const row = link.closest('.ib-item-row');
+        const rawId = row?.querySelector('.ib-row-id')?.textContent?.replace(/^ID:\s*/i, '').trim() || '04Eca';
+        const title = row?.querySelector('.ib-item-title')?.textContent?.trim() || 'Untitled item';
+        const statusText = row?.querySelector('.ib-status-dot-wrap')?.textContent?.trim().toLowerCase() || 'published';
+        const statusKey = statusText.includes('ready') ? 'ready-to-publish' : (statusText.includes('sme') ? 'sme' : 'published');
+        const payload = {
+          guid: rawId,
+          title,
+          stem: title,
+          type: 'card',
+          activity: 'book',
+          status: statusKey,
+          version: 'V5.4',
+          section: '1.1',
+          difficulty: 'Intermediate',
+          level: 'L2'
+        };
+        try {
+          localStorage.setItem(`ib_editor_item_${rawId}`, JSON.stringify(payload));
+        } catch {}
+        window.open(`item-editor.html?guid=${encodeURIComponent(rawId)}`, '_blank');
+      });
+    });
+
+    document.querySelectorAll('.js-copy-guid').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.guid);
+        showToast(`Copied GUID: ${btn.dataset.guid}`);
+      });
+    });
+
+    // Global click handlers for Tags & Toasts
+    document.addEventListener('click', (e) => {
+      const actionLink = e.target.closest('.js-toast-action');
+      if (actionLink) {
+        e.preventDefault();
+        showToast(actionLink.dataset.msg || 'Done');
+      }
+      if (e.target.closest('.js-remove-tag')) {
+        const chip = e.target.closest('.ib-tag-chip');
+        if (chip) chip.remove();
+        showToast('Tag removed');
+      }
+      const addTagLink = e.target.closest('.js-add-tag');
+      if (addTagLink) {
+        e.preventDefault();
+        const tagText = addTagLink.dataset.tag;
+        const list = addTagLink.closest('.js-tag-list');
+        const dropdownWrap = addTagLink.closest('.dropdown');
+        const span = document.createElement('span');
+        span.className = 'ib-tag-chip';
+        span.innerHTML = `${tagText} <button type="button" class="ib-tag-remove js-remove-tag" aria-label="Remove ${tagText}">&times;</button>`;
+        list.insertBefore(span, dropdownWrap);
+        showToast(`Added tag "${tagText}"`);
+      }
+    });
+
+    // Contextual Selection Bar
+    const rowChecks = Array.from(document.querySelectorAll('.js-row-check'));
+    const selectAll = document.getElementById('selectAllRows');
+    const bulkBar = document.getElementById('bulkActionBar');
+    const countLabel = document.getElementById('selectedCountLabel');
+    function syncBulkBar() {
+      const checkedCount = rowChecks.filter((c) => c.checked).length;
+      countLabel.textContent = `${checkedCount} Selected`;
+      bulkBar.classList.toggle('d-none', checkedCount === 0);
+      selectAll.checked = checkedCount > 0 && checkedCount === rowChecks.length;
+      selectAll.indeterminate = checkedCount > 0 && checkedCount < rowChecks.length;
+    }
+    rowChecks.forEach((cb) => cb.addEventListener('change', syncBulkBar));
+    selectAll.addEventListener('change', () => {
+      rowChecks.forEach((cb) => { cb.checked = selectAll.checked; });
+      syncBulkBar();
+    });
+    document.getElementById('clearSelectionBtn').addEventListener('click', () => {
+      rowChecks.forEach((cb) => { cb.checked = false; });
+      syncBulkBar();
+    });
+    syncBulkBar();
+
+    // Auto-Sync Typography Table from Live Computed CSS
+    const weightLabels = { '400': 'Regular', '500': 'Medium', '600': 'Semibold', '700': 'Bold' };
+    function syncTypographyTable() {
+      document.querySelectorAll('.js-typo-row').forEach((row) => {
+        const specimen = row.querySelector('.js-typo-specimen');
+        const sizeCell = row.querySelector('.js-typo-size');
+        const weightCell = row.querySelector('.js-typo-weight');
+        if (!specimen || !sizeCell || !weightCell) return;
+        const cs = getComputedStyle(specimen);
+        const px = parseFloat(cs.fontSize);
+        const rem = +(px / 16).toFixed(4);
+        const w = cs.fontWeight;
+        sizeCell.innerHTML = `<code>${rem}rem</code> (${px}px)`;
+        weightCell.innerHTML = `<code>${w}</code> (${weightLabels[w] || 'Custom'})`;
+      });
+    }
+    syncTypographyTable();
+    document.getElementById('typography-tab').addEventListener('shown.bs.tab', syncTypographyTable);
+  </script>
+</body>
+</html>
